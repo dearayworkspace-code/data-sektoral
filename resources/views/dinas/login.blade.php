@@ -229,7 +229,7 @@
                             <input :type="showPin ? 'text' : 'password'" 
                                    name="pin" 
                                    required 
-                                   placeholder="Masukkan PIN (default: 123456)" 
+                                   placeholder="Masukkan PIN" 
                                    class="w-full px-3 py-2.5 rounded-lg text-xs tracking-wider transition focus:outline-none border pr-11"
                                    :class="isDark 
                                       ? 'bg-slate-900/90 border-slate-700 text-white placeholder-slate-500 focus:border-blue-500' 
@@ -258,7 +258,7 @@
                     <div class="pt-1">
                         <button type="submit" 
                                 class="w-full py-2.5 px-4 font-semibold rounded-lg text-xs tracking-wide transition btn-tactile flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white shadow-xs">
-                            <span>Masuk ke Portal Dinas</span>
+                            <span>Login Dinas/Instansi</span>
                             <span class="text-sm leading-none">→</span>
                         </button>
                     </div>

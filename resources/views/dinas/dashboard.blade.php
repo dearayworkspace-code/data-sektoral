@@ -2,6 +2,50 @@
 
 @section('title', 'Portal Data Dinas - ' . $dinas->nama_dinas)
 
+@push('styles')
+<style>
+    @keyframes waFloatMinimal {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-4px);
+        }
+    }
+
+    @keyframes waHaloPulse {
+        0% {
+            transform: scale(1);
+            opacity: 0.35;
+        }
+        70%, 100% {
+            transform: scale(1.38);
+            opacity: 0;
+        }
+    }
+
+    .wa-float-btn {
+        animation: waFloatMinimal 3.2s ease-in-out infinite;
+    }
+
+    .wa-float-halo {
+        animation: waHaloPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .group:hover .wa-float-btn,
+    .group:hover .wa-float-halo {
+        animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wa-float-btn,
+        .wa-float-halo {
+            animation: none;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="min-h-screen flex flex-col font-sans transition-colors duration-200"
      :class="isDark ? 'bg-[#090d16] text-slate-100' : 'bg-[#f8fafc] text-slate-900'"
@@ -743,6 +787,34 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP LAYANAN SELADA BPS ==================== -->
+    @php
+        $seladaWaText = rawurlencode("Halo Selada (Sistem Layanan Data) BPS Lampung Selatan, saya dari {$dinas->nama_dinas} ingin berkonsultasi terkait layanan data LSDA 2026.");
+    @endphp
+    <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-2.5">
+        <!-- Tooltip label saat hover -->
+        <div class="pointer-events-none hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium shadow-lg whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150"
+             :class="isDark ? 'bg-[#0d1424] border-slate-700 text-slate-100 shadow-black/50' : 'bg-white border-slate-200 text-slate-800 shadow-slate-900/10'">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Hubungi Pelayanan SELADA</span>
+        </div>
+
+        <!-- Ikon Tombol WhatsApp (Animasi Minimalis) -->
+        <div class="relative wa-float-btn">
+            <span class="wa-float-halo absolute inset-0 rounded-full bg-emerald-500/40 pointer-events-none" aria-hidden="true"></span>
+            <a href="https://wa.me/6285819111803?text={{ $seladaWaText }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Hubungi Pelayanan WhatsApp SELADA BPS Lampung Selatan"
+               title="Hubungi Pelayanan WhatsApp SELADA (Sistem Layanan Data) BPS Lampung Selatan"
+               class="relative z-10 w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-500/40 shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-200 group-hover:scale-105 btn-tactile focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none">
+                <svg class="w-6 h-6 transition-transform duration-200 group-hover:rotate-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.219.109-1.969-.125-.453-.141-1.047-.344-1.797-.672-3.156-1.359-5.219-4.531-5.375-4.734-.156-.219-1.281-1.703-1.281-3.25s.813-2.313 1.094-2.625c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.094.188-.219.797-.938 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                </svg>
+            </a>
         </div>
     </div>
 </div>
