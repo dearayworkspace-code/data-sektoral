@@ -20,10 +20,6 @@ Route::post('/login', [DinasAuthController::class, 'login'])->name('dinas.login.
 Route::post('/logout', [DinasAuthController::class, 'logout'])->name('dinas.logout');
 
 Route::middleware('dinas.auth')->group(function () {
-    // Form Onboarding Pertama Kali Login (Pengisian PIC & Opsi Ganti PIN)
-    Route::get('/first-login', [DinasAuthController::class, 'showFirstLogin'])->name('dinas.first_login');
-    Route::post('/first-login', [DinasAuthController::class, 'saveFirstLogin'])->name('dinas.first_login.save');
-
     // Halaman Perantara (Landing Page Dinas)
     Route::get('/portal', [DinasPortalController::class, 'index'])->name('dinas.portal');
 

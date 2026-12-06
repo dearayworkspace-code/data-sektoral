@@ -29,6 +29,18 @@ class DinasTabel extends Model
         'data_masuk' => 'boolean',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $tabel) {
+            if ($tabel->isDirty('catatan_bps') && !empty(trim((string) $tabel->catatan_bps))) {
+                $tabel->status_pengisian = 'belum_diisi';
+                if (!$tabel->isDirty('data_masuk')) {
+                    $tabel->data_masuk = false;
+                }
+            }
+        });
+    }
+
     /**
      * Relasi ke instansi/dinas pemilik tabel
      */

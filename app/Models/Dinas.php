@@ -68,6 +68,30 @@ class Dinas extends Authenticatable
     }
 
     /**
+     * Generate PIN 6 digit dengan awalan 1803 (1803**) yang unik per instansi
+     */
+    public static function generatePin(): string
+    {
+        $usedPins = static::all()
+            ->map(fn (self $dinas) => $dinas->plain_pin)
+            ->flip();
+
+        $candidates = [];
+        for ($i = 1; $i <= 99; $i++) {
+            $pin = '1803' . str_pad((string) $i, 2, '0', STR_PAD_LEFT);
+            if (!$usedPins->has($pin)) {
+                $candidates[] = $pin;
+            }
+        }
+
+        if (!empty($candidates)) {
+            return $candidates[array_rand($candidates)];
+        }
+
+        return '1803' . str_pad((string) random_int(0, 99), 2, '0', STR_PAD_LEFT);
+    }
+
+    /**
      * Konversi URL Google Spreadsheet menjadi URL yang siap di-embed dalam iframe
      */
     public function getEmbedSpreadsheetUrlAttribute(): ?string

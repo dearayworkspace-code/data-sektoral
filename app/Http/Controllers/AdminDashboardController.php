@@ -33,9 +33,11 @@ class AdminDashboardController extends Controller
         // Filter status dinas
         if ($request->filled('status')) {
             if ($request->status === 'aktif') {
-                $query->where('is_first_login', false);
+                $query->whereNotNull('pic_name')->where('pic_name', '!=', '');
             } elseif ($request->status === 'belum') {
-                $query->where('is_first_login', true);
+                $query->where(function ($q) {
+                    $q->whereNull('pic_name')->orWhere('pic_name', '');
+                });
             } elseif ($request->status === 'tanpa_link') {
                 $query->where(function ($q) {
                     $q->whereNull('spreadsheet_url')->orWhere('spreadsheet_url', '');
@@ -51,8 +53,8 @@ class AdminDashboardController extends Controller
         // Statistik ringkas untuk kartu dashboard
         $stats = [
             'total' => Dinas::count(),
-            'sudah_isi' => Dinas::where('is_first_login', false)->count(),
-            'belum_login' => Dinas::where('is_first_login', true)->count(),
+            'sudah_isi' => Dinas::whereNotNull('pic_name')->where('pic_name', '!=', '')->count(),
+            'belum_login' => Dinas::whereNull('last_login_at')->count(),
             'link_terpasang' => Dinas::whereNotNull('spreadsheet_url')->where('spreadsheet_url', '!=', '')->count(),
             'total_tabel' => DinasTabel::count(),
             'tabel_data_masuk' => DinasTabel::where('data_masuk', true)->count(),
@@ -80,7 +82,7 @@ class AdminDashboardController extends Controller
             'pin.min' => 'PIN minimal 4 karakter/digit.',
         ]);
 
-        $pin = $request->filled('pin') ? trim($request->pin) : '123456';
+        $pin = $request->filled('pin') ? trim($request->pin) : Dinas::generatePin();
 
         Dinas::create([
             'nama_dinas' => trim($request->nama_dinas),
@@ -92,7 +94,7 @@ class AdminDashboardController extends Controller
             'is_first_login' => true,
         ]);
 
-        return back()->with('success', "Dinas '{$request->nama_dinas}' berhasil ditambahkan dengan PIN default: {$pin}");
+        return back()->with('success', "Dinas '{$request->nama_dinas}' berhasil ditambahkan dengan PIN: {$pin}");
     }
 
     /**
@@ -449,7 +451,7 @@ class AdminDashboardController extends Controller
                         'evaluasi' => !empty($evaluasi) ? $evaluasi : null,
                         'pic_name' => !empty($picName) ? $picName : null,
                         'pic_phone' => !empty($picPhone) ? $picPhone : null,
-                        'pin' => '123456',
+                        'pin' => Dinas::generatePin(),
                         'is_first_login' => empty($picName),
                     ]);
                     $dinasCreated++;
@@ -525,7 +527,7 @@ class AdminDashboardController extends Controller
                 Dinas::create([
                     'nama_dinas' => $namaDinas,
                     'spreadsheet_url' => !empty($link) ? $link : null,
-                    'pin' => '123456',
+                    'pin' => Dinas::generatePin(),
                     'is_first_login' => true,
                 ]);
                 $dinasCreated++;

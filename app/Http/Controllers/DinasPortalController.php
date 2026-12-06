@@ -97,6 +97,14 @@ class DinasPortalController extends Controller
             ? "Tabel '{$tabel->nama_tabel}' berhasil ditandai selesai diisi."
             : "Tanda selesai pada tabel '{$tabel->nama_tabel}' telah dibatalkan.";
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status_pengisian' => $newStatus,
+                'sudah_diisi_count' => $dinas->tabels()->where('status_pengisian', 'sudah_diisi')->count(),
+                'message' => $pesan,
+            ]);
+        }
+
         return back()->with('success', $pesan);
     }
 

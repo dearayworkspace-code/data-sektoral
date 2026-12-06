@@ -15,13 +15,6 @@ class DinasAuth
             return redirect()->route('dinas.login')->with('error', 'Silakan pilih dinas dan masukkan PIN terlebih dahulu.');
         }
 
-        $dinas = Auth::guard('dinas')->user();
-
-        // Jika login pertama kali dan belum melengkapi form PIC
-        if ($dinas->is_first_login && !$request->routeIs('dinas.first_login', 'dinas.first_login.save', 'dinas.logout')) {
-            return redirect()->route('dinas.first_login');
-        }
-
         return $next($request);
     }
 }

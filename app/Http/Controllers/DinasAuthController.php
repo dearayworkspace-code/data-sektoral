@@ -14,10 +14,7 @@ class DinasAuthController extends Controller
     public function showLogin()
     {
         if (Auth::guard('dinas')->check()) {
-            $dinas = Auth::guard('dinas')->user();
-            return $dinas->is_first_login
-                ? redirect()->route('dinas.first_login')
-                : redirect()->route('dinas.portal');
+            return redirect()->route('dinas.portal');
         }
 
         $dinasList = Dinas::orderBy('nama_dinas', 'asc')->get(['id', 'nama_dinas']);
@@ -51,57 +48,7 @@ class DinasAuthController extends Controller
             'last_login_at' => now(),
         ]);
 
-        if ($dinas->is_first_login) {
-            return redirect()->route('dinas.first_login')->with('info', 'Selamat datang! Karena ini pertama kali login, mohon lengkapi identitas penanggung jawab data.');
-        }
-
-        return redirect()->route('dinas.portal')->with('success', 'Selamat datang kembali, ' . $dinas->nama_dinas . '!');
-    }
-
-    /**
-     * Tampilkan form pengisian PIC & opsi ganti PIN pertama kali
-     */
-    public function showFirstLogin()
-    {
-        $dinas = Auth::guard('dinas')->user();
-        return view('dinas.first-login', compact('dinas'));
-    }
-
-    /**
-     * Simpan data profil PIC dan opsi ganti PIN
-     */
-    public function saveFirstLogin(Request $request)
-    {
-        $request->validate([
-            'pic_name' => 'required|string|max:255',
-            'pic_phone' => 'required|string|max:30',
-            'ganti_pin' => 'nullable|boolean',
-            'new_pin' => 'required_if:ganti_pin,1|nullable|string|min:4|max:20|confirmed',
-        ], [
-            'pic_name.required' => 'Nama penanggung jawab (PIC) wajib diisi.',
-            'pic_phone.required' => 'Nomor WhatsApp / Telepon PIC wajib diisi.',
-            'new_pin.required_if' => 'PIN baru harus diisi jika Anda memilih untuk mengganti PIN.',
-            'new_pin.min' => 'PIN baru minimal terdiri dari 4 digit/karakter.',
-            'new_pin.confirmed' => 'Konfirmasi PIN baru tidak cocok.',
-        ]);
-
-        /** @var \App\Models\Dinas $dinas */
-        $dinas = Auth::guard('dinas')->user();
-
-        $updateData = [
-            'pic_name' => trim($request->pic_name),
-            'pic_phone' => trim($request->pic_phone),
-            'is_first_login' => false,
-        ];
-
-        // Jika dinas memilih untuk ganti PIN
-        if ($request->boolean('ganti_pin') && !empty($request->new_pin)) {
-            $updateData['pin'] = $request->new_pin;
-        }
-
-        $dinas->update($updateData);
-
-        return redirect()->route('dinas.portal')->with('success', 'Data penanggung jawab berhasil disimpan! Anda sekarang dapat mengakses Google Spreadsheet.');
+        return redirect()->route('dinas.portal')->with('success', 'Selamat datang, ' . $dinas->nama_dinas . '!');
     }
 
     /**

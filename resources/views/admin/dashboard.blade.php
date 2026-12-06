@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="min-h-screen flex flex-col font-sans transition-colors duration-200"
-     :class="isDark ? 'bg-[#090d16] text-slate-100' : 'bg-[#f8fafc] text-slate-900'"
+     :class="isDark ? 'bg-[#0e141b] text-slate-100' : 'bg-[#faf6f1] text-[#1c2430]'"
      x-data="{
         modalAdd: false,
         modalImport: false,
@@ -39,55 +39,44 @@
      }">
 
     <!-- Top Navigation Bar -->
-    <header class="border-b sticky top-0 z-30 shadow-xs transition-colors duration-200"
-            :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200/90 text-slate-900'">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg flex items-center justify-center p-1.5 shadow-xs shrink-0 transition-colors"
-                     :class="isDark ? 'bg-[#0f172a] border border-slate-800' : 'bg-white border border-slate-200'">
-                    <img src="{{ asset('images/bps-logo.svg') }}" alt="Logo BPS" class="w-full h-full object-contain">
-                </div>
-                <div>
-                    <h1 class="text-xs font-bold tracking-tight leading-none"
-                        :class="isDark ? 'text-white' : 'text-slate-900'">
-                        Website Pengelolaan Data Dinas dan Instansi
-                    </h1>
-                    <span class="text-[11px] font-medium"
-                          :class="isDark ? 'text-slate-400' : 'text-slate-500'">
-                        Badan Pusat Statistik Kabupaten Lampung Selatan
-                    </span>
-                </div>
-            </div>
+    <header class="border-b sticky top-0 z-30 transition-colors duration-200"
+            :class="isDark ? 'bg-[#151e29] border-[#263244] text-white' : 'bg-[#faf6f1] border-[#e5d5c0] text-[#1c2430]'">
+        <div class="h-1.5 w-full grid grid-cols-3" aria-hidden="true">
+            <div class="bg-[#0072bc]"></div>
+            <div class="bg-[#6dc067]"></div>
+            <div class="bg-[#f58220]"></div>
+        </div>
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-12 h-16 flex items-center justify-between">
+            @include('partials.bps-logo-lockup')
 
-            <div class="flex items-center gap-3 sm:gap-4 text-xs">
-                <!-- Theme Switcher (Icon Only) -->
-                <button type="button" 
-                        @click="toggleTheme()" 
-                        class="w-8 h-8 rounded-lg border flex items-center justify-center shadow-xs transition btn-tactile"
-                        :class="isDark 
-                            ? 'bg-[#0f172a] hover:bg-slate-800 text-slate-200 border-slate-800' 
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'"
+            <div class="flex items-center gap-2.5 text-xs">
+                <button type="button"
+                        @click="toggleTheme()"
+                        class="w-11 h-11 rounded-full border-[1.5px] flex items-center justify-center transition btn-tactile"
+                        :class="isDark
+                            ? 'bg-[#1c2736] hover:border-[#6dc067] text-slate-200 border-[#2d3b4e]'
+                            : 'bg-white hover:bg-[#f0e5d7] text-[#1c2430] border-[#d8c3a8]'"
                         title="Beralih tema terang/gelap"
                         aria-label="Beralih tema terang/gelap">
-                    <svg x-show="!isDark" class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg x-show="isDark" class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg x-show="!isDark" class="w-4 h-4 text-[#9a3f00]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg x-show="isDark" x-cloak class="w-4 h-4 text-[#6dc067]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
 
-                <span class="hidden md:inline" :class="isDark ? 'text-slate-300' : 'text-slate-600'">
-                    Hai, <strong :class="isDark ? 'text-white' : 'text-slate-900'">{{ Auth::guard('admin')->user()->name }}</strong>
+                <span class="hidden md:inline px-3 py-1.5 rounded-full border"
+                      :class="isDark ? 'bg-[#1c2736] border-[#2d3b4e] text-slate-300' : 'bg-[#f0e5d7] border-[#e5d5c0] text-[#4a5565]'">
+                    Hai, <strong :class="isDark ? 'text-white' : 'text-[#0b4f8a]'">{{ Auth::guard('admin')->user()->name }}</strong>
                 </span>
 
-                <!-- Tombol Keluar (Icon Only) -->
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button type="submit" 
+                    <button type="submit"
                             title="Keluar dari sesi"
                             aria-label="Keluar dari sesi"
-                            class="w-8 h-8 rounded-lg border flex items-center justify-center transition btn-tactile"
-                            :class="isDark 
-                                ? 'bg-[#0f172a] hover:bg-rose-950/40 text-slate-300 hover:text-rose-400 border-slate-800' 
-                                : 'bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border-slate-200'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                            class="w-11 h-11 rounded-full border-[1.5px] flex items-center justify-center transition btn-tactile"
+                            :class="isDark
+                                ? 'bg-[#1c2736] hover:bg-rose-950/50 text-slate-300 hover:text-rose-400 border-[#2d3b4e]'
+                                : 'bg-white hover:bg-rose-50 text-[#5c5c5c] hover:text-rose-700 border-[#d8c3a8]'">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     </button>
                 </form>
             </div>
@@ -95,99 +84,92 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <main class="flex-1 w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-8 space-y-6">
 
-        <!-- Stat Cards Row -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <!-- Total Dinas -->
-            <div class="rounded-xl p-5 border shadow-xs transition-colors"
-                 :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-slate-400">Kontributor Data</span>
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center"
-                         :class="isDark ? 'bg-blue-500/15 text-blue-400' : 'bg-blue-50 text-blue-600'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                    </div>
+        <!-- Color-Coded Editorial Metric Cards (24px Radius) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Total Dinas (Warm Beige + BPS Blue) -->
+            <div class="rounded-[24px] p-5 sm:p-6 border-[1.5px] transition-colors"
+                 :class="isDark ? 'bg-[#151e29] border-[#2a374a]' : 'bg-[#f0e5d7] border-[#e5d5c0]'">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider"
+                     :class="isDark ? 'text-slate-400' : 'text-[#5c5c5c]'">
+                    Kontributor Data
                 </div>
-                <div class="text-2xl font-bold mt-2 stat-nums" :class="isDark ? 'text-white' : 'text-slate-900'">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 stat-nums"
+                     :class="isDark ? 'text-white' : 'text-[#0b4f8a]'">
                     {{ $stats['total'] }}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">Dinas / Instansi</div>
+                <div class="text-xs font-medium mt-1" :class="isDark ? 'text-slate-400' : 'text-[#4a5565]'">Dinas / Instansi</div>
             </div>
 
-            <!-- Sudah Isi PIC -->
-            <div class="rounded-xl p-5 border shadow-xs transition-colors"
-                 :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-emerald-500">Narahubung</span>
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center"
-                         :class="isDark ? 'bg-emerald-500/15 text-emerald-400' : 'bg-emerald-50 text-emerald-600'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
+            <!-- Narahubung (Soft Green + BPS Green) -->
+            <div class="rounded-[24px] p-5 sm:p-6 border-[1.5px] transition-colors"
+                 :class="isDark ? 'bg-[#102618]/70 border-[#2e7d32]/60' : 'bg-[#eef7ed] border-[#6dc067]/70'">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider"
+                     :class="isDark ? 'text-[#6dc067]' : 'text-[#2e7d32]'">
+                    Narahubung Aktif
                 </div>
-                <div class="text-2xl font-bold text-emerald-500 mt-2 stat-nums">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 stat-nums"
+                     :class="isDark ? 'text-[#6dc067]' : 'text-[#2e7d32]'">
                     {{ $stats['sudah_isi'] }}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">Perwakilan Dinas / Instansi</div>
+                <div class="text-xs font-medium mt-1" :class="isDark ? 'text-slate-300' : 'text-[#1b5e20]'">Perwakilan Instansi</div>
             </div>
 
-            <!-- Total Tabel LSDA 2026 -->
-            <div class="rounded-xl p-5 border shadow-xs transition-colors"
-                 :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-slate-400">Tabel Dinas / Instansi</span>
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center"
-                         :class="isDark ? 'bg-blue-500/15 text-blue-400' : 'bg-blue-50 text-blue-600'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    </div>
+            <!-- Total Tabel LSDA (White + BPS Blue) -->
+            <div class="rounded-[24px] p-5 sm:p-6 border-[1.5px] transition-colors"
+                 :class="isDark ? 'bg-[#151e29] border-[#2a374a]' : 'bg-white border-[#e5d5c0]'">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider"
+                     :class="isDark ? 'text-sky-300' : 'text-[#0072bc]'">
+                    Tabel LSDA 2026
                 </div>
-                <div class="text-2xl font-bold mt-2 stat-nums" :class="isDark ? 'text-sky-400' : 'text-blue-700'">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 stat-nums"
+                     :class="isDark ? 'text-sky-300' : 'text-[#0072bc]'">
                     {{ $stats['total_tabel'] }}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">Jumlah Tabel</div>
+                <div class="text-xs font-medium mt-1" :class="isDark ? 'text-slate-400' : 'text-[#5c5c5c]'">Total Tabel</div>
             </div>
 
-            <!-- Tabel Data Masuk BPS -->
-            <div class="rounded-xl p-5 border shadow-xs transition-colors"
-                 :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-teal-500">Tabel Terverifikasi</span>
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center"
-                         :class="isDark ? 'bg-teal-500/15 text-teal-400' : 'bg-teal-50 text-teal-600'">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                    </div>
+            <!-- Tabel Terverifikasi (Soft Orange + BPS Orange) -->
+            <div class="rounded-[24px] p-5 sm:p-6 border-[1.5px] transition-colors"
+                 :class="isDark ? 'bg-[#2a1b0d]/70 border-[#9a3f00]/60' : 'bg-[#fff4ea] border-[#f58220]/70'">
+                <div class="text-[11px] font-mono font-semibold uppercase tracking-wider"
+                     :class="isDark ? 'text-[#f58220]' : 'text-[#9a3f00]'">
+                    Tabel Terverifikasi
                 </div>
-                <div class="text-2xl font-bold text-teal-500 mt-2 stat-nums">
+                <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 stat-nums"
+                     :class="isDark ? 'text-[#f58220]' : 'text-[#9a3f00]'">
                     {{ $stats['tabel_data_masuk'] }}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">Jumlah tabel</div>
+                <div class="text-xs font-medium mt-1" :class="isDark ? 'text-slate-300' : 'text-[#7c3400]'">Data Masuk BPS</div>
             </div>
         </div>
 
-        <!-- Action Bar: Search, Filters, and Action Buttons -->
-        <div class="rounded-xl p-4 sm:p-5 border shadow-xs flex flex-col md:flex-row items-center justify-between gap-4 transition-colors"
-             :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
-            
-            <!-- Search & Filter Form -->
-            <form method="GET" action="{{ route('admin.dashboard') }}" class="flex flex-wrap items-center gap-2 w-full md:w-auto flex-1">
-                <div class="relative flex-1 min-w-[240px]">
-                    <input type="text" 
-                           name="q" 
-                           value="{{ request('q') }}" 
-                           placeholder="Cari dinas, pembina BPS, shortlink, PIC..." 
-                           class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border transition focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
-                           :class="isDark 
-                              ? 'bg-[#131b2e] border-slate-700 text-white placeholder-slate-500 focus:border-blue-500' 
-                              : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-600'">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <!-- Action Bar -->
+        <div class="rounded-[24px] p-4 sm:p-5 border-[1.5px] flex flex-col lg:flex-row items-center justify-between gap-4 transition-colors"
+             :class="isDark ? 'bg-[#151e29] border-[#2a374a]' : 'bg-white border-[#e5d5c0]'">
+
+            <form method="GET" action="{{ route('admin.dashboard') }}" class="flex flex-wrap items-center gap-2 w-full lg:w-auto flex-1">
+                <div class="relative flex-1 min-w-[220px]">
+                    <input type="text"
+                           name="q"
+                           value="{{ request('q') }}"
+                           aria-label="Cari dinas"
+                           placeholder="Cari dinas, pembina BPS, shortlink, PIC..."
+                           class="w-full pl-9 pr-4 py-2.5 text-xs rounded-full border-[1.5px] transition focus:outline-none"
+                           :class="isDark
+                              ? 'bg-[#1c2736] border-[#2d3b4e] text-white placeholder-slate-400 focus:border-[#f58220]'
+                              : 'bg-[#faf6f1] border-[#d8c3a8] text-[#1c2430] placeholder-[#6e6a64] focus:border-[#0072bc]'">
+                    <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
 
-                <select name="status" 
+                <select name="status"
+                        aria-label="Filter status dinas"
                         onchange="this.form.submit()"
-                        class="text-xs rounded-lg px-3 py-2 border transition focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
-                        :class="isDark 
-                           ? 'bg-[#131b2e] border-slate-700 text-white focus:border-blue-500' 
-                           : 'bg-white border-slate-300 text-slate-700 focus:border-blue-600'">
+                        class="text-xs rounded-full px-4 py-2.5 border-[1.5px] font-semibold transition focus:outline-none"
+                        :class="isDark
+                           ? 'bg-[#1c2736] border-[#2d3b4e] text-white focus:border-[#f58220]'
+                           : 'bg-[#f0e5d7] border-[#d8c3a8] text-[#0b4f8a] focus:border-[#0072bc]'">
                     <option value="">Semua Status</option>
                     <option value="aktif" {{ request('status') === 'aktif' ? 'selected' : '' }}>Sudah Aktif / PIC Lengkap</option>
                     <option value="belum" {{ request('status') === 'belum' ? 'selected' : '' }}>Belum Lengkapi PIC</option>
@@ -195,60 +177,50 @@
                     <option value="ada_evaluasi" {{ request('status') === 'ada_evaluasi' ? 'selected' : '' }}>Ada Catatan Evaluasi</option>
                 </select>
 
-                <button type="submit" 
-                        class="px-3.5 py-2 rounded-lg text-xs font-semibold transition btn-tactile"
-                        :class="isDark ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white'">
+                <button type="submit"
+                        class="px-4 py-2.5 rounded-full text-xs font-bold transition btn-tactile bg-[#0072bc] hover:bg-[#0b4f8a] text-white">
                     Cari
                 </button>
                 @if (request()->hasAny(['q', 'status']))
-                    <a href="{{ route('admin.dashboard') }}" class="text-xs text-rose-500 hover:underline px-1">Reset</a>
+                    <a href="{{ route('admin.dashboard') }}" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2">Reset</a>
                 @endif
             </form>
 
-            <!-- Buttons: Add, Import, Template, Export -->
-            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
-                <button @click="modalAdd = true" 
-                        class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg shadow-xs transition btn-tactile flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
+                <button type="button" @click="modalAdd = true"
+                        class="px-4 py-2.5 bg-[#0072bc] hover:bg-[#0b4f8a] text-white text-xs font-bold rounded-full transition btn-tactile flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     <span>Tambah Dinas</span>
                 </button>
 
-                <button @click="modalImport = true" 
-                        class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded-lg shadow-xs transition btn-tactile flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    <span>Import LSDA 2026</span>
+                <button type="button" @click="modalImport = true"
+                        class="px-4 py-2.5 bg-[#2e7d32] hover:bg-[#1b5e20] text-white text-xs font-bold rounded-full transition btn-tactile flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>Import LSDA</span>
                 </button>
 
-                <a href="{{ route('admin.dinas.template') }}" 
-                   class="px-3 py-2 text-xs font-medium rounded-lg border transition btn-tactile flex items-center gap-1.5"
-                   :class="isDark 
-                      ? 'bg-[#131b2e] hover:bg-slate-800 text-slate-200 border-slate-700' 
-                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'"
-                   title="Unduh format template Excel/CSV resmi sesuai sheet LSDA2026">
-                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    <span>Template LSDA</span>
+                <a href="{{ route('admin.dinas.template') }}"
+                   class="px-4 py-2.5 text-xs font-semibold rounded-full border-[1.5px] transition btn-tactile flex items-center gap-1.5"
+                   :class="isDark ? 'bg-[#1c2736] hover:border-[#f58220] text-slate-200 border-[#2d3b4e]' : 'bg-[#faf6f1] hover:bg-[#f0e5d7] text-[#1c2430] border-[#d8c3a8]'">
+                    <span>Template</span>
                 </a>
 
-                <a href="{{ route('admin.dinas.export') }}" 
-                   class="px-3 py-2 text-xs font-medium rounded-lg border transition btn-tactile flex items-center gap-1.5"
-                   :class="isDark 
-                      ? 'bg-[#131b2e] hover:bg-slate-800 text-slate-200 border-slate-700' 
-                      : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'"
-                   title="Ekspor rekap tabel LSDA ke format Excel (.xlsx)">
-                    <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    <span>Ekspor Excel (XLSX)</span>
+                <a href="{{ route('admin.dinas.export') }}"
+                   class="px-4 py-2.5 text-xs font-semibold rounded-full border-[1.5px] transition btn-tactile flex items-center gap-1.5"
+                   :class="isDark ? 'bg-[#1c2736] hover:border-[#6dc067] text-slate-200 border-[#2d3b4e]' : 'bg-[#faf6f1] hover:bg-[#eef7ed] text-[#2e7d32] border-[#6dc067]/70'">
+                    <span>Ekspor XLSX</span>
                 </a>
             </div>
         </div>
 
         <!-- Dinas Data Table -->
-        <div class="rounded-xl border shadow-xs overflow-hidden transition-colors"
-             :class="isDark ? 'bg-[#0d1424] border-slate-800' : 'bg-white border-slate-200/90'">
+        <div class="rounded-[24px] border-[1.5px] overflow-hidden transition-colors"
+             :class="isDark ? 'bg-[#151e29] border-[#2a374a]' : 'bg-white border-[#e5d5c0]'">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="border-b font-semibold text-[11px]"
-                            :class="isDark ? 'bg-[#131b2e] border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'">
+                        <tr class="border-b font-bold text-[11px] uppercase tracking-wider"
+                            :class="isDark ? 'bg-[#1c2736] border-[#263244] text-slate-300' : 'bg-[#f0e5d7] border-[#e5d5c0] text-[#0b4f8a]'">
                             <th class="py-2.5 px-3 w-10 text-center">No</th>
                             <th class="py-2.5 px-4 min-w-[220px]">Nama Dinas / Instansi</th>
                             <th class="py-2.5 px-3 w-28">PJ BPS</th>
@@ -339,19 +311,28 @@
                                     </button>
                                 </td>
 
-                                <!-- Kolom PIN -->
-                                <td class="py-3 px-4">
-                                    <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md border"
-                                         :class="isDark ? 'bg-[#131b2e] border-slate-700' : 'bg-slate-50 border-slate-200'">
-                                        <span class="font-mono font-medium tracking-wider text-xs stat-nums" 
+                                <!-- Kolom PIN + Salin -->
+                                <td class="py-3 px-4" x-data="{ copied: false }">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border"
+                                         :class="isDark ? 'bg-[#1c2736] border-[#2d3b4e]' : 'bg-[#faf6f1] border-[#d8c3a8]'">
+                                        <span class="font-mono font-semibold tracking-wider text-xs stat-nums"
                                               x-text="showPin ? '{{ $item->plain_pin }}' : '••••••'">
                                         </span>
-                                        <button type="button" 
-                                                @click="showPin = !showPin" 
-                                                class="text-slate-400 hover:text-white transition btn-tactile"
-                                                :title="showPin ? 'Sembunyikan PIN' : 'Lihat PIN asli'">
-                                            <svg x-show="!showPin" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                            <svg x-show="showPin" class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+                                        <button type="button"
+                                                @click="showPin = !showPin"
+                                                class="text-slate-500 hover:text-[#0072bc] dark:text-slate-400 dark:hover:text-white transition"
+                                                :title="showPin ? 'Sembunyikan PIN' : 'Lihat PIN asli'"
+                                                :aria-label="showPin ? 'Sembunyikan PIN' : 'Lihat PIN asli'">
+                                            <svg x-show="!showPin" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                            <svg x-show="showPin" x-cloak class="w-3.5 h-3.5 text-[#0072bc]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+                                        </button>
+                                        <button type="button"
+                                                @click="navigator.clipboard.writeText('{{ $item->plain_pin }}'); copied = true; setTimeout(() => copied = false, 1500)"
+                                                class="text-slate-500 hover:text-[#2e7d32] dark:text-slate-400 dark:hover:text-[#6dc067] transition"
+                                                title="Salin PIN"
+                                                aria-label="Salin PIN">
+                                            <svg x-show="!copied" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                            <span x-show="copied" x-cloak class="text-[10px] font-bold text-[#2e7d32] dark:text-[#6dc067]">✓</span>
                                         </button>
                                     </div>
                                 </td>
@@ -461,8 +442,8 @@
         </div>
     </main>
 
-    <!-- ==================== MODAL RINCIAN TABEL DINAS ==================== -->
-    <div x-show="modalTables" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <!-- Modal rincian tabel dinas -->
+    <div x-show="modalTables" x-transition role="dialog" aria-modal="true" aria-label="Rincian Tabel Dinas" @keydown.escape.window="modalTables = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
         <div @click.outside="modalTables = false" 
              class="rounded-xl shadow-xl max-w-4xl w-full p-6 border max-h-[85vh] flex flex-col transition-colors"
              :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'">
@@ -553,8 +534,8 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL TAMBAH DINAS ==================== -->
-    <div x-show="modalAdd" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <!-- Modal tambah dinas -->
+    <div x-show="modalAdd" x-transition role="dialog" aria-modal="true" aria-label="Tambah Dinas" @keydown.escape.window="modalAdd = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
         <div @click.outside="modalAdd = false" 
              class="rounded-xl shadow-xl max-w-lg w-full p-6 border max-h-[90vh] overflow-y-auto transition-colors"
              :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'">
@@ -609,9 +590,9 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold mb-1" :class="isDark ? 'text-slate-300' : 'text-slate-700'">
-                        PIN default
+                        PIN Akses (Opsional)
                     </label>
-                    <input type="text" name="pin" value="123456" placeholder="Default: 123456" 
+                    <input type="text" name="pin" value="" placeholder="Kosongkan untuk generate otomatis (1803**)" 
                            class="w-full px-3 py-2 rounded-lg text-xs border font-mono focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
                            :class="isDark ? 'bg-[#131b2e] border-slate-700 text-white focus:border-blue-500' : 'bg-white border-slate-300 text-slate-900 focus:border-blue-600'">
                 </div>
@@ -630,8 +611,8 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL EDIT DINAS ==================== -->
-    <div x-show="modalEdit" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <!-- Modal edit dinas -->
+    <div x-show="modalEdit" x-transition role="dialog" aria-modal="true" aria-label="Edit Dinas" @keydown.escape.window="modalEdit = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
         <div @click.outside="modalEdit = false" 
              class="rounded-xl shadow-xl max-w-lg w-full p-6 border max-h-[90vh] overflow-y-auto transition-colors"
              :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'">
@@ -718,8 +699,8 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL RESET PIN ==================== -->
-    <div x-show="modalReset" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <!-- Modal reset PIN -->
+    <div x-show="modalReset" x-transition role="dialog" aria-modal="true" aria-label="Reset PIN Dinas" @keydown.escape.window="modalReset = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
         <div @click.outside="modalReset = false" 
              class="rounded-xl shadow-xl max-w-sm w-full p-6 border transition-colors"
              :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'">
@@ -736,7 +717,7 @@
                     <label class="block text-xs font-semibold mb-1" :class="isDark ? 'text-slate-300' : 'text-slate-700'">
                         PIN baru <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="pin" value="123456" required 
+                    <input type="text" name="pin" value="" placeholder="Masukkan 6 digit PIN baru (cth: 180301)" required 
                            class="w-full px-3 py-2 rounded-lg text-xs font-mono border focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
                            :class="isDark ? 'bg-[#131b2e] border-slate-700 text-white focus:border-blue-500' : 'bg-white border-slate-300 text-slate-900 focus:border-blue-600'">
                     <p class="text-[11px] text-slate-400 mt-1">PIN baru ini akan langsung aktif dan dapat dilihat di tabel dashboard.</p>
@@ -756,8 +737,8 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL IMPORT MASSAL LSDA 2026 ==================== -->
-    <div x-show="modalImport" x-transition class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
+    <!-- Modal import massal LSDA 2026 -->
+    <div x-show="modalImport" x-transition role="dialog" aria-modal="true" aria-label="Import Massal LSDA 2026" @keydown.escape.window="modalImport = false" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
         <div @click.outside="modalImport = false" 
              class="rounded-xl shadow-xl max-w-lg w-full p-6 border transition-colors"
              :class="isDark ? 'bg-[#0d1424] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'">
@@ -808,9 +789,11 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL CATATAN EVALUASI BPS ==================== -->
+    <!-- Modal catatan evaluasi BPS -->
     <div x-show="modalEvaluasi" 
          x-transition 
+         role="dialog" aria-modal="true" aria-label="Catatan Evaluasi BPS"
+         @keydown.escape.window="modalEvaluasi = false"
          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs"
          style="display: none;">
         <div @click.outside="modalEvaluasi = false" 
